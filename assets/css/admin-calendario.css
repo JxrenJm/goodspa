@@ -1,0 +1,429 @@
+/**
+ * admin-calendario.css
+ * Estilos elegantes para FullCalendar
+ * Diseño sofisticado con colores de lujo
+ */
+
+:root {
+  --ac-primary: #9b28c9;
+  --ac-secondary: #c94d8e;
+  --ac-accent: #fbbf24;
+  --ac-light: #f8f7ff;
+  --ac-border: #e9d5ff;
+  --ac-text: #3f3f46;
+  --ac-muted: #6b7280;
+}
+
+/* ================================
+   FONDO
+   ================================ */
+body.bg-calendario {
+  background: linear-gradient(135deg, #f8f7ff 0%, #fff5f7 50%, #fffbf0 100%);
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+body.bg-calendario::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('../img/spa_fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.03;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ================================
+   HEADER Y TITULO
+   ================================ */
+h3.page-title {
+  color: #9b28c9;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ================================
+   CONTENEDOR DEL CALENDARIO
+   ================================ */
+.calendar-container {
+  background: white;
+  border: 2px solid var(--ac-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(155, 40, 201, 0.08);
+}
+
+.calendar-container .fc {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ================================
+   HEADER DEL CALENDARIO
+   ================================ */
+.fc-header-toolbar {
+  background: linear-gradient(90deg, rgba(155, 40, 201, 0.05), rgba(201, 77, 142, 0.05));
+  border-bottom: 2px solid var(--ac-border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fc-header-toolbar button {
+  background: white;
+  border: 2px solid var(--ac-border);
+  color: #9b28c9;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  padding: 0.6rem 1rem;
+  margin: 0.25rem;
+}
+
+.fc-header-toolbar button:hover,
+.fc-header-toolbar button.fc-button-active {
+  background: linear-gradient(135deg, #9b28c9, #c94d8e);
+  color: white;
+  border-color: #9b28c9;
+}
+
+.fc .fc-button-primary {
+  background: linear-gradient(135deg, #9b28c9, #c94d8e);
+  border-color: transparent;
+}
+
+.fc .fc-button-primary:hover {
+  background: linear-gradient(135deg, #7d1eb8, #b0367a);
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: linear-gradient(135deg, #7d1eb8, #a1306a);
+}
+
+.fc .fc-col-header {
+  background: linear-gradient(90deg, #9b28c9 0%, #c94d8e 100%);
+}
+
+.fc .fc-col-header-cell {
+  color: white;
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.1);
+  padding: 1rem 0.5rem;
+}
+
+/* ================================
+   CELLS Y EVENTOS
+   ================================ */
+.fc .fc-daygrid-day {
+  border-color: var(--ac-border);
+}
+
+.fc .fc-daygrid-day:hover {
+  background: linear-gradient(135deg, rgba(155, 40, 201, 0.02), rgba(201, 77, 142, 0.02));
+}
+
+.fc .fc-daygrid-day-number {
+  color: var(--ac-text);
+  font-weight: 600;
+  padding: 0.5rem;
+}
+
+.fc .fc-daygrid-day.fc-day-other {
+  background: #f8f7ff;
+  opacity: 0.5;
+}
+
+.fc .fc-daygrid-day.fc-day-today {
+  background: linear-gradient(135deg, rgba(155, 40, 201, 0.08), rgba(201, 77, 142, 0.05));
+  border: 2px solid #9b28c9;
+}
+
+/* ================================
+   EVENTOS
+   ================================ */
+.fc .fc-event {
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.fc .fc-event:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.fc-event-title {
+  font-weight: 700;
+  padding: 0.4rem 0.6rem;
+}
+
+/* Eventos por estado */
+.fc-event.pendiente {
+  background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+  border-color: transparent !important;
+}
+
+.fc-event.confirmada {
+  background: linear-gradient(135deg, #10b981, #06b6d4) !important;
+  border-color: transparent !important;
+}
+
+.fc-event.cancelada {
+  background: linear-gradient(135deg, #ef4444, #fb7185) !important;
+  border-color: transparent !important;
+  opacity: 0.7;
+}
+
+.fc-event.terminada {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1) !important;
+  border-color: transparent !important;
+}
+
+/* ================================
+   POPOVER/DETALLES DE EVENTO
+   ================================ */
+.fc-popover {
+  background: white !important;
+  border: 2px solid var(--ac-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(155, 40, 201, 0.2) !important;
+}
+
+.fc-popover-header {
+  background: linear-gradient(90deg, #9b28c9 0%, #c94d8e 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px 10px 0 0 !important;
+  font-weight: 700;
+}
+
+/* ================================
+   SIDEBAR / FILTROS
+   ================================ */
+.calendar-sidebar {
+  background: white;
+  border: 2px solid var(--ac-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-section {
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar-title {
+  color: #9b28c9;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(180deg, #9b28c9, #fbbf24);
+  border-radius: 2px;
+}
+
+.worker-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.worker-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.worker-checkbox:hover {
+  background: #f8f7ff;
+}
+
+.worker-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #9b28c9;
+}
+
+.worker-checkbox label {
+  cursor: pointer;
+  color: var(--ac-text);
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+.status-filter,
+.date-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.status-filter label,
+.date-filter label {
+  color: #9b28c9;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.status-filter select,
+.date-filter input {
+  border: 2px solid var(--ac-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  color: var(--ac-text);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.status-filter select:focus,
+.date-filter input:focus {
+  border-color: #9b28c9;
+  box-shadow: 0 0 0 3px rgba(155, 40, 201, 0.1);
+}
+
+/* ================================
+   BOTONES
+   ================================ */
+.btn-calendar-action {
+  background: linear-gradient(135deg, #9b28c9, #c94d8e);
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 4px 12px rgba(155, 40, 201, 0.3);
+}
+
+.btn-calendar-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(155, 40, 201, 0.4);
+  color: white;
+}
+
+/* ================================
+   MODAL DE EVENTO
+   ================================ */
+.modal-content {
+  background: white;
+  border: 2px solid var(--ac-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(155, 40, 201, 0.2);
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #9b28c9 0%, #c94d8e 100%);
+  color: white;
+  border: none;
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.form-label {
+  color: #9b28c9;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid var(--ac-border);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #9b28c9;
+  box-shadow: 0 0 0 3px rgba(155, 40, 201, 0.1);
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 1024px) {
+  .calendar-sidebar {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  h3.page-title {
+    font-size: 1.4rem;
+  }
+
+  .calendar-container {
+    padding: 1rem;
+  }
+
+  .fc-header-toolbar {
+    padding: 0.75rem;
+  }
+
+  .fc-header-toolbar button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+    margin: 0.15rem;
+  }
+
+  .fc .fc-col-header-cell {
+    padding: 0.75rem 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  .fc-daygrid-day-number {
+    font-size: 0.85rem;
+  }
+
+  .fc-event-title {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .calendar-sidebar {
+    padding: 1rem;
+  }
+
+  .sidebar-title {
+    font-size: 0.85rem;
+  }
+}

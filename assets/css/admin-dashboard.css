@@ -1,0 +1,389 @@
+/**
+ * admin-dashboard.css
+ * Estilos elegantes para el panel de control
+ * Colores: púrpura, rosa, dorado
+ * Diseño sofisticado para mujeres
+ */
+
+:root {
+  --ad-primary: #9b28c9;
+  --ad-secondary: #c94d8e;
+  --ad-accent: #fbbf24;
+  --ad-light: #f8f7ff;
+  --ad-border: #e9d5ff;
+  --ad-text: #3f3f46;
+  --ad-muted: #6b7280;
+}
+
+/* ================================
+   FONDO Y LAYOUT
+   ================================ */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body.bg-dashboard {
+  background: linear-gradient(135deg, #f8f7ff 0%, #fff5f7 50%, #fffbf0 100%);
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* Fondo con logo sutil */
+body.bg-dashboard::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('../img/spa_fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.03;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ================================
+   HEADER Y NAVEGACIÓN
+   ================================ */
+.navbar-custom {
+  background: linear-gradient(90deg, #9b28c9 0%, #c94d8e 100%);
+  box-shadow: 0 8px 24px rgba(155, 40, 201, 0.15);
+  border-bottom: 3px solid #fbbf24;
+}
+
+.navbar-custom .navbar-brand img {
+  height: 45px;
+  filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.3));
+}
+
+.navbar-custom .nav-link {
+  color: #ffffff !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #fbbf24 !important;
+}
+
+.navbar-custom .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #fbbf24;
+  transition: width 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover::after {
+  width: 100%;
+}
+
+/* ================================
+   CONTENEDOR PRINCIPAL
+   ================================ */
+.container.py-5 {
+  padding-top: 2rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* ================================
+   CARDS Y MÉTRICAS
+   ================================ */
+.card-metric {
+  background: #ffffff;
+  border: 2px solid #e9d5ff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(155, 40, 201, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-metric::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(155, 40, 201, 0.05), transparent);
+  border-radius: 50%;
+}
+
+.card-metric:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(155, 40, 201, 0.15);
+  border-color: #9b28c9;
+}
+
+.card-metric-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-metric h4 {
+  color: var(--ad-text);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.card-metric p {
+  color: var(--ad-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.card-metric.metric-total { border-left: 5px solid #9b28c9; }
+.card-metric.metric-pending { border-left: 5px solid #f59e0b; }
+.card-metric.metric-confirmed { border-left: 5px solid #10b981; }
+.card-metric.metric-canceled { border-left: 5px solid #ef4444; }
+
+/* ================================
+   SECCIÓN DE PRÓXIMAS RESERVAS
+   ================================ */
+.card-reservas {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid var(--ad-border);
+  box-shadow: 0 8px 24px rgba(155, 40, 201, 0.08);
+  overflow: hidden;
+}
+
+.card-reservas .card-header {
+  background: linear-gradient(90deg, #9b28c9 0%, #c94d8e 100%);
+  color: white;
+  border: none;
+  padding: 1.25rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.card-reservas .card-body {
+  padding: 1rem 0;
+}
+
+.reserva-item {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+}
+
+.reserva-item:hover {
+  background: linear-gradient(90deg, rgba(155, 40, 201, 0.02), rgba(201, 77, 142, 0.02));
+}
+
+.reserva-item:last-child {
+  border-bottom: none;
+}
+
+.reserva-item .reserva-time {
+  color: #9b28c9;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.reserva-item .reserva-details {
+  color: var(--ad-text);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.reserva-item .badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  margin-left: 0.5rem;
+}
+
+/* ================================
+   TABLA DE TRABAJADORAS
+   ================================ */
+.table-workers {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid var(--ad-border);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(155, 40, 201, 0.08);
+}
+
+.table-workers thead {
+  background: linear-gradient(90deg, #9b28c9 0%, #c94d8e 100%);
+  color: white;
+}
+
+.table-workers thead th {
+  border: none;
+  font-weight: 700;
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+
+.table-workers tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+}
+
+.table-workers tbody tr:hover {
+  background: linear-gradient(90deg, rgba(155, 40, 201, 0.03), rgba(201, 77, 142, 0.03));
+}
+
+.table-workers .worker-active {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.table-workers .worker-inactive {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* ================================
+   NOTIFICACIONES MINIATURA
+   ================================ */
+.notif-card {
+  background: #ffffff;
+  border-left: 5px solid #9b28c9;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.notif-card:hover {
+  box-shadow: 0 4px 12px rgba(155, 40, 201, 0.15);
+  transform: translateX(4px);
+}
+
+.notif-card.unread {
+  background: linear-gradient(90deg, rgba(155, 40, 201, 0.05), rgba(201, 77, 142, 0.05));
+  border-left-width: 6px;
+}
+
+.notif-card .notif-type {
+  color: #9b28c9;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.notif-card .notif-text {
+  color: var(--ad-text);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+/* ================================
+   TÍTULOS Y HEADINGS
+   ================================ */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ad-text);
+  font-weight: 700;
+}
+
+.section-title {
+  color: #9b28c9;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 5px solid #fbbf24;
+}
+
+/* ================================
+   BOTONES
+   ================================ */
+.btn-primary-custom {
+  background: linear-gradient(135deg, #9b28c9, #c94d8e);
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.65rem 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(155, 40, 201, 0.3);
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(155, 40, 201, 0.4);
+  color: white;
+}
+
+.btn-outline-custom {
+  border: 2px solid #9b28c9;
+  color: #9b28c9;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+  background: #9b28c9;
+  color: white;
+}
+
+/* ================================
+   BADGES Y ESTADOS
+   ================================ */
+.badge-pending {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: white;
+}
+
+.badge-confirmed {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: white;
+}
+
+.badge-canceled {
+  background: linear-gradient(135deg, #ef4444, #fb7185);
+  color: white;
+}
+
+.badge-completed {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 768px) {
+  .card-metric {
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .navbar-custom {
+    padding: 0.75rem 0;
+  }
+
+  .navbar-custom .navbar-brand img {
+    height: 40px;
+  }
+
+  .table-workers {
+    font-size: 0.85rem;
+  }
+
+  .table-workers thead th,
+  .table-workers tbody td {
+    padding: 0.75rem;
+  }
+}

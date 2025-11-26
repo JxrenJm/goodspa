@@ -1,0 +1,322 @@
+/**
+ * admin-users.css
+ * Estilos específicos para admin/usuarios.php
+ * - Tabla de usuarios mejorada
+ * - Modal para crear/editar
+ * - Diseño responsivo
+ */
+
+:root {
+  --au-bg: #ffffff;
+  --au-muted: #6b6b7a;
+  --au-accent: #6a11cb;
+  --au-border: #e9e6f2;
+  --au-success: #10b981;
+  --au-danger: #ef4444;
+  /* Colores de roles */
+  --au-role-admin: #a21caf;
+  --au-role-vendedor: #1670f3;
+  --au-role-cliente: #6b7280;
+}
+
+/* ================================
+   LAYOUT Y CONTENEDORES
+   ================================ */
+.container.py-4 {
+  max-width: 1140px;
+}
+
+.card {
+  border-radius: 12px;
+  border: 1px solid var(--au-border);
+  box-shadow: 0 8px 20px rgba(98, 80, 155, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 28px rgba(98, 80, 155, 0.08);
+}
+
+.card .card-body {
+  padding: 1rem;
+}
+
+/* ================================
+   TABLA DE USUARIOS
+   ================================ */
+table.table {
+  background: transparent;
+  margin-bottom: 0;
+}
+
+table.table thead th {
+  background: linear-gradient(90deg, rgba(98, 80, 155, 0.06), rgba(98, 80, 155, 0.03));
+  border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+table.table tbody tr {
+  transition: background 0.15s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+table.table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(166, 139, 196, 0.03), rgba(166, 139, 196, 0.02));
+}
+
+table.table td,
+table.table th {
+  vertical-align: middle;
+  padding: 0.75rem;
+}
+
+/* Roles con colores diferenciados */
+.role-admin {
+  color: var(--au-role-admin);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.role-vendedor {
+  color: var(--au-role-vendedor);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.role-cliente {
+  color: var(--au-role-cliente);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* ================================
+   BOTONES Y CONTROLES
+   ================================ */
+.btn-primary {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(106, 17, 203, 0.3);
+}
+
+.btn-outline-secondary {
+  border-radius: 8px;
+  border: 2px solid var(--au-border);
+  font-weight: 600;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--au-bg);
+  border-color: var(--au-accent);
+  color: var(--au-accent);
+}
+
+/* Botones de acción (editar/eliminar) */
+.btn-info,
+.btn-danger {
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-info:hover {
+  transform: scale(1.05);
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+}
+
+/* ================================
+   MODAL Y FORMULARIOS
+   ================================ */
+.modal-content {
+  border-radius: 12px;
+  border: 1px solid var(--au-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(106, 17, 203, 0.02), rgba(37, 117, 252, 0.02));
+}
+
+.modal-title {
+  font-weight: 700;
+  color: var(--au-accent);
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.03);
+  padding: 1.25rem;
+  background: rgba(98, 80, 155, 0.01);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--au-accent);
+  margin-bottom: 0.5rem;
+}
+
+.form-label .text-muted {
+  font-weight: 400;
+  color: var(--au-muted) !important;
+}
+
+.form-control {
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 0.6rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: var(--au-accent);
+  box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+}
+
+.form-select {
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 0.6rem 0.9rem;
+}
+
+.form-select:focus {
+  border-color: var(--au-accent);
+  box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+}
+
+/* ================================
+   UTILIDADES
+   ================================ */
+.small-muted {
+  color: var(--au-muted);
+  font-size: 0.9rem;
+}
+
+.d-flex.justify-content-between {
+  gap: 1rem;
+}
+
+/* ================================
+   RESPONSIVE: TABLET Y MOBILE
+   ================================ */
+@media (max-width: 992px) {
+  .btn-sm {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Layout mobile */
+  .container.py-4 {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Tabla se convierte a lista vertical */
+  .table-responsive {
+    overflow-x: visible;
+  }
+
+  table.table thead {
+    display: none;
+  }
+
+  table.table tbody {
+    display: block;
+  }
+
+  table.table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  table.table tbody td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    padding: 0.5rem 0;
+    text-align: left;
+  }
+
+  /* Etiqueta de campo antes de cada dato */
+  table.table tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    display: block;
+    color: var(--au-muted);
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  /* Primera columna sin padding extra */
+  table.table tbody td:first-child::before {
+    display: none;
+  }
+
+  table.table tbody td:first-child {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  /* Acciones en mobile */
+  table.table tbody td:last-child {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  table.table tbody td:last-child::before {
+    display: none;
+  }
+
+  .btn-sm {
+    flex: 1;
+    padding: 0.5rem 0.3rem;
+    font-size: 0.75rem;
+  }
+
+  /* Heading Mobile */
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .d-flex.justify-content-between {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .d-flex.justify-content-between > div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .d-flex.justify-content-between > div .btn {
+    flex: 1;
+  }
+}
